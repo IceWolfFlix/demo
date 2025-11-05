@@ -1,0 +1,22 @@
+# src/test/resources/application-test.yml
+spring:
+  datasource:
+    url: jdbc:h2:mem:app_test;MODE=MySQL;DATABASE_TO_LOWER=TRUE;CASE_INSENSITIVE_IDENTIFIERS=TRUE
+    driver-class-name: org.h2.Driver
+    username: sa
+    password:
+
+  jpa:
+    hibernate:
+      ddl-auto: create-drop            # or 'update' if you prefer
+    properties:
+      hibernate.dialect: org.hibernate.dialect.H2Dialect
+    defer-datasource-initialization: true  # <-- this lives under 'jpa', not as a separate 'jpa:' key
+
+  sql:
+    init:
+      mode: never                      # set to 'always' only if you provide H2-friendly schema.sql/data.sql
+
+logging:
+  level:
+    org.hibernate.SQL: warn
